@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .heading {
+            text-decoration: underline;
+            text-align: center;
+            color: rgb(65, 19, 79);
+        }
+
+        .que {
+            background-color: rgb(65, 19, 79);
+            padding: 10px;
+            margin: 5px;
+            color: white;
+            text-transform: capitalize;
+        }
+
+        .ans {
+            padding: 10px;
+            color: rgb(65, 19, 79);
+            text-transform: capitalize;
+            display: none;
+        }
+    </style>
+    <script>
+        function textVisiable(n) {
+            let ans = document.getElementsByClassName("ans")
+            let answer = document.getElementById("ans" + n)
+
+            if (answer.style.display == "block") {
+                answer.style.display = "none"
+            }
+            else {
+                for (i = 0; i < ans.length; i++) {
+                ans[i].style.display="none"
+                }
+                answer.style.display = "block"
+                
+            }
+        }   
+    </script>
+</head>
+
+<body>
+    <div id="main">
+        <h1 class="heading">Frequently Asked Questions</h1>
+        <div class="main2">
+            <div id="que1" class="que" onclick="textVisiable(1)">what is javascript</div>
+            <p id="ans1" class="ans">JavaScript (JS) is a lightweight, interpreted programming language used primarily
+                to create dynamic and interactive content on the web. Along with HTML (which structures web content) and
+                CSS (which styles it), JavaScript is one of the three core technologies powering the World Wide Web.</p>
+            <div id="que2" class="que" onclick="textVisiable(2)">what is array</div>
+            <p id="ans2" class="ans">An array is an impressive display or ordered arrangement of items. Depending on
+                context, it refers to a wide collection of things in everyday language, a specific data structure in
+                programming where elements are stored sequentially, or a matrix of numbers in mathematics.</p>
+            <div id="que3" class="que" onclick="textVisiable(3)">what is django</div>
+            <p id="ans3" class="ans">Django is a free, open-source, high-level Python web framework designed to help
+                developers build secure, scalable, and maintainable websites quickly. It follows a "batteries-included"
+                philosophy, meaning it provides almost everything a developer needs out of the box without forcing them
+                to rely on third-party plugins.</p>
+        </div>
+    </div>
+</body>
+
+</html>

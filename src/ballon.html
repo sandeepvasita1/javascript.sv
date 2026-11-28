@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ballon game</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        html,body{
+            overflow: hidden;
+        }
+        .container {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            background-color: 
+            
+            rgb(250, 12, 12);
+            /* overflow: hidden; */
+            box-sizing: border-box;
+            border: 2px solid aqua;
+            box-shadow:inset 0 0 20px aqua;
+        }
+
+        .ballon {
+            height: 90px;
+            width: 90px;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-top-left-radius: 50%;
+            border-top-right-radius: 50%;
+            border-bottom-left-radius: 50%;
+            transform: rotate(45deg);
+            background-color: orange;
+            animation: animate-ballon linear;
+            position: absolute;
+            animation-iteration-count: 1;
+            animation-fill-mode: forwards;
+        }
+
+        .infoboard {
+            background-color: rgb(23, 22, 22);
+            height: 25vh;
+            width: 20vw;
+            position: fixed;
+            z-index: 0;
+            right: 10px;
+            bottom: 10px;
+            opacity: 50%;
+            border-top-left-radius: 25%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 0 20px aqua;
+        }
+
+        .gameover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .replay {
+            width: 300px;
+            padding: 30px;
+            background: rgb(255, 255, 255);
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 20px rgb(88, 212, 98);
+        }
+
+        .replay h1 {
+            margin-bottom: 20px;
+            color: red;
+        }
+
+        .replay p {
+            font-size: 25px;
+            margin: 20px 0;
+        }
+
+        .replay input {
+            padding: 10px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background: green;
+            color: white;
+        }
+
+        .replay input:hover {
+            background: darkgreen;
+        }
+
+        @keyframes animate-ballon {
+            0% {
+                top: 90vh;
+            }
+
+            100% {
+                top: -200px;
+                display: none;
+            }
+        }
+    </style>
+    <script>
+
+        let sc = 0;
+        let time = 60;
+        function bustballon(div) {
+            let score = document.getElementById("score")
+            div.target.style.display = "none";
+            sc++;
+            score.innerHTML = sc;
+        }
+
+        function ballons() {
+            let colors = [
+                "red", "blue", "green", "yellow", "orange",
+                "purple", "pink", "brown", "white",
+                "cyan", "magenta", "lime"]
+
+            let darea = document.getElementById("darea")
+            let timeshow = document.getElementById("timeshow")
+
+            let game = setInterval(() => {
+                if (time <= 0) {
+
+                    clearInterval(game);
+
+                    document.getElementById("scoreover").innerHTML = sc;
+
+                    document.getElementById("gameover").style.display = "flex";
+
+                    return;
+                }
+
+                let div = document.createElement("div")
+                div.classList.add("ballon")
+                darea.append(div)
+                time--;
+                timeshow.innerHTML = time + "s";
+
+                let i = Math.round(Math.random() * 10);
+                div.style.backgroundColor = colors[i];
+                div.style.left = i * 9 + "%";
+
+                if (i < 3) {
+                    div.style.animationDuration = "3s"
+                }
+                else {
+                    div.style.animationDuration = i + "s"
+                }
+
+                div.onclick = bustballon;
+            }, 1000)
+        }
+    </script>
+</head>
+
+<body onload="ballons()">
+    <div class="container" id="darea"></div>
+
+    <div class="infoboard">
+        <p
+            style="color: rgb(31, 196, 25);text-transform: uppercase;font-size: large;font-weight: bold;font-family: 'Franklin Gothic Medium';">
+            score :</p>
+        <div style="color: rgb(31, 196, 25);text-transform: uppercase;font-size: large;font-weight: bold;font-family: 'Franklin Gothic Medium';"
+            id="score">0</div>
+        <p
+            style="color: rgb(31, 196, 25);text-transform: uppercase;font-size: large;font-weight: bold;font-family: 'Franklin Gothic Medium';">
+            time-left :</p>
+        <div style="color: rgb(31, 196, 25);text-transform: uppercase;font-size: large;font-weight: bold;font-family: 'Franklin Gothic Medium';"
+            id="timeshow">60s</div>
+    </div>
+
+    <div class="gameover" id="gameover">
+        <div class="replay">
+            <h1>Game Over</h1>
+
+            <p>Score : <span id="scoreover">0</span></p>
+
+            <input type="button" value="Replay" onclick="location.reload()">
+        </div>
+    </div>
+</body>
+
+</html>>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function showarray() {
+            ary = ["Aman", "Raman", "Shamita"]
+            ary.push("sohil")
+            console.log(ary)
+            ary.push("ram")
+            console.log(ary)
+            ary.pop()
+            console.log(ary)
+            ary.push("nitin")
+            console.log(ary)
+
+            let msg=document.getElementById("pmsg");
+            
+            for(let i=0;i<ary.length;i++)
+            {
+                msg.innerHTML+=ary[i]+"<br>";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <input type="button" value="show array" onclick="showarray()">
+    <p id="pmsg">
+
+    </p>
+</body>
+
+</html>

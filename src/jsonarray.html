@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        students=[]
+        function addstudent(){
+            var txtname =document.getElementById("txtname")
+            var sname = txtname.value
+            var txtmarks=document.getElementById("txtmarks")
+            var marks = txtmarks.value
+            let student = {"name":sname,"marks":marks}
+            students.push(student)
+            showstudents()
+            txtmarks.value=""
+            txtname.value=""
+            txtname.focus()
+            // pmsg.innerHTML = student["name"] +" marks "+student["marks"]
+        }
+        function showstudents(){
+            let ui = students.map((student)=>`<p>studentnaem ${student["name"]} marks ${student["marks"]}</p>`).join("")
+            let pmsg = document.getElementById("pmsg")
+            pmsg.innerHTML = ui 
+        }
+    </script>
+</head>
+<body>
+    studentname : <input type="text" id="txtname">
+    marks : <input type="text" id="txtmarks">
+    <input type="button" value="+" onclick="addstudent()">
+    <div id="pmsg"></div>
+</body>
+</html>

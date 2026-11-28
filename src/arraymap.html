@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        cities=["Ahmedabad","Vapi ","Rajkot"]
+        no =[12,32,4,12,42,42]
+        function showcities(){
+            let listcitites = document.getElementById("listcitites")
+            let lis = cities.map((x)=>`<li>${x}</li>`).join(" ")
+            listcitites.innerHTML = lis
+        }
+        function squ()
+        {
+            let square=document.getElementById("square")
+            let s=no.map((n)=>n*n).join(" ")
+            square.innerHTML=s;
+
+        }
+    </script>
+</head>
+<body onload="showcities(),squ()">
+    <ul id="listcitites">
+
+    </ul>
+    <p  id="square">
+
+    </p>
+
+    
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function sendotp() {
+            let button=document.getElementById("button")
+            i=10
+            let time=setInterval(() => {
+            button.value="Resend OTP in "+i
+            button.disabled=true;
+            i--
+            if(i==-1)
+            {
+                clearInterval(time)
+                button.value="resend OTP"
+                button.disabled = false; 
+            }
+            }, 1000);
+        }
+    </script>
+</head>
+
+<body>
+    <input type="button" value="send OTP" id="button" onclick="sendotp()">
+</body>
+
+</html>

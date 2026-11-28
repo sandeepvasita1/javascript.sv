@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        student = [];
+        function add() {
+            let txtname = document.getElementById("txtname")
+            let report = document.getElementById("report")
+
+            if (txtname.value != "") {
+                if (student.includes(txtname.value)) { 
+                    report.innerHTML="student already exits."
+                }
+                else{
+                    report.innerHTML=""
+                    student.unshift(txtname.value)
+                }
+            }
+            else{
+                report.innerHTML="blank value not allowed"
+            }
+            showData();
+            txtname.value="";
+            txtname.focus();
+        }
+        function showData(){
+            let liststudent=document.getElementById("liststudent");
+            liststudent.value="";
+            let ul=student.map((c)=>`<li>${c}</li>`).join("")
+            liststudent.innerHTML=ul;
+        }
+        function remove(){
+            student.shift();
+            showData();
+        }
+    </script>
+</head>
+
+<body>
+    <div>
+        <div id="input">
+            enter student name:
+            <input type="text" id="txtname">
+            <input type="button" value="+" onclick="add()">
+            <input type="button" value="-" onclick="remove()">
+        </div>
+        <p id="report">
+
+        </p>
+        <ul id="liststudent">
+
+        </ul>
+    </div>
+</body>
+
+</html> 

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start and Stop Clock</title>
+
+<script>
+
+let timer;
+
+function startTime()
+{
+    let ps = document.getElementById("ps");
+    let pm = document.getElementById("pm");
+    let count = 0;
+
+    // Prevent multiple intervals
+    if(timer)
+        return;
+
+    timer = setInterval(() => {
+
+        let date = new Date();
+
+        ps.innerHTML = date.getSeconds();
+
+        if(date.getSeconds() == 0 || count == 0)
+        {
+            pm.innerHTML = date.getMinutes();
+            count++;
+        }
+
+    },1000);
+}
+
+function stopTime()
+{
+    clearInterval(timer);
+    timer = null;
+}
+
+</script>
+
+</head>
+<body>
+
+<input type="button" value="Start" onclick="startTime()">
+<input type="button" value="Stop" onclick="stopTime()">
+
+<p>Minutes : <span id="pm"></span></p>
+<p>Seconds : <span id="ps"></span></p>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        emp = []
+        function addEmp() {
+            let txtname = document.getElementById("txtname")
+            let report = document.getElementById("report")
+            let txtmoney = document.getElementById("txtmoney")
+            if (txtname.value != "") {
+                if ((emp.findIndex((s) => s.name == txtname.value) != -1)) {
+                    report.innerHTML = "emp already exits."
+                }
+                else {
+                    report.innerHTML = ""
+                    let emp1 = { "name": txtname.value, "money": txtmoney.value }
+                    emp.push(emp1)
+                }
+            }
+            else {
+            report.innerHTML = "blank value not allowed"
+        }
+        showData();
+        txtname.value = "";
+        txtmoney.value = "";
+        report.value = "";
+        txtname.focus();
+        }
+        function showData() {
+            let result1 = document.getElementById("result");
+            result1.value = "";
+            let cname = "red"
+            let ul = emp.map((s) => {
+                if (parseInt(s.money) > 35000) {
+                    cname="green"
+                }
+                else
+                {
+                    cname="red"
+                }
+                return `<tr style="background-color:${cname}">
+                    <td>${s.name}</td>
+                    <td>${s.money}</td>
+                    </tr>`
+            }).join("")
+
+            result1.innerHTML = ul;
+        }
+    </script>
+</head>
+
+<body>
+    <div id="input">
+        Enter the name of emp:
+        <input type="text" id="txtname"><br>
+        Enter the salary of emp:
+        <input type="text" id="txtmoney"><br>
+        <input type="button" value="+" onclick="addEmp()">
+    </div>
+    <div id="report">
+
+    </div>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>emp name:</th>
+                <th>emp salary:</th>
+            </tr>
+        </thead>
+        <tbody id="result">
+
+        </tbody>
+    </table>
+</body>
+
+</html>

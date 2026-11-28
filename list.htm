@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        item = []
+        function addandshow() {
+            let txt = document.getElementById("txtname")
+            let msg = document.getElementById("msg")
+            if (txt.value == "") {
+                msg.innerHTML="blank value not allowed"
+            }
+            else{
+                if (item.includes(txt.value) ) { 
+                    msg.innerHTML="student already exits."
+                }
+                else{
+                    msg.innerHTML=""
+                    item.unshift(txtname.value)
+                }
+            }
+            showdata();
+            txt.value="";
+            txt.focus()
+        }
+        function showdata(){
+            let list=document.getElementById("list");
+            list.value="";
+            let li=item.map((c)=>`<li>${c}</li>`)
+            list.innerHTML=li;
+        }
+    </script>
+</head>
+
+<body>
+    <div class="main">
+        <h1>my shoping list</h1>
+        <div>
+            <input type="text" id="txtname">
+            <input type="button" value="add item" onclick="addandshow()">
+        </div>
+        <p id="msg"></p>
+        <ul id="list">
+        </ul>
+    </div>
+</body>
+
+</html>

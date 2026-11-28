@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let x =""
+        function takevalue()
+        {
+            let hmsg = document.getElementById("hmsg")
+        x=    prompt("Enter your name ","John")
+        hmsg.innerHTML = "welcome "+x
+        }
+        function deletevalue()
+        {
+            let hmsg = document.getElementById("hmsg")
+            let flag = confirm("are you sure want to delete")
+        // x=    prompt("Enter your name ","John")
+        if(flag){
+            hmsg.innerHTML = ""
+        }
+
+        }
+    </script>
+</head>
+<body>
+    <div id="maincontent">
+    <h1 id="hmsg"></h1>
+    <input type="button" value="click here " onclick="takevalue()">
+    <input type="button" value="delete" onclick="deletevalue()">
+    <div style="background-color: purple;height:100px;width:100px"
+    onmouseover="this.style.backgroundColor='orange'"
+     onmouseout="this.style.backgroundColor='light blue'"
+     >
+     <div>
+<input type="text" onfocus="this.style.outlineColor='blue'"
+onblur="this.style.outlineColor='grey'" onkeyup="showname(this)">
+
+<h2 id="hname"></h2>
+     </div>
+     </div>
+     </div>
+<div id="dpopup" style="background-color: rgb(60, 210, 248);
+position:absolute;top:150px;left:20%;height:0px;">
+    <h1>Register here</h1>
+    <p>Enter email: <input type="text" onmouseover="this.style.backgroundColor='pink'"
+        onfocus="this.style.outlineColor='gray'"></p>
+    <input type="button" value="Register">
+    <input type="button" value="Cancel" id="btncacle">
+
+</div>
+
+    
+    <script>
+        function showname(d)
+        {
+            var hname = document.getElementById("hname")
+            hname.innerHTML = d.value
+        }
+
+        window.addEventListener("load",()=>{
+             var dpopup = document.getElementById("dpopup")
+             var maincontent = document.getElementById("maincontent")
+             maincontent.style.pointerEvents = "none"
+             maincontent.style.opacity = "0.5"
+             dpopup.style.height="auto"
+        })
+        let btncacle=document.getElementById("btncacle")
+        btncacle.addEventListener("click",()=>
+    {
+         var dpopup = document.getElementById("dpopup")
+             var maincontent = document.getElementById("maincontent")
+             maincontent.style.pointerEvents = "all"
+             maincontent.style.opacity = "1"
+             dpopup.style.height="0"
+             dropdown.system.overflow="1"
+
+    })
+    </script>
+
+    
+</body>
+</html>
